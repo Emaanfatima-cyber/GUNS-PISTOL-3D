@@ -1,0 +1,780 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ironline Arms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky bar, split hero (copy | exploded-view drawing sheet), parts index, catalogue grid, records workbench with tabs.
+   Look: engineer's drafting sheet. Cool steel neutrals, brass accent reserved for focus, callouts and primary actions. */
+:root{
+  --bg:#E8ECEE; --surface:#F4F6F7; --surface-2:#DCE3E7; --ink:#10181E; --muted:#51606A; --line:#B9C4CA; --grid:rgba(16,24,30,.07);
+  --accent:#C98A2B; --accent-ink:#8A5509; --on-accent:#1B1306;
+  --ok:#27724A; --warn:#8F5B00; --bad:#AE2F27;
+  --stroke:#1C2831; --steel:#B4BFC6; --steel-light:#D5DDE2; --steel-mid:#98A6AF; --steel-dark:#6A7A85; --polymer:#44525C;
+  --font-display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1216; --surface:#141B21; --surface-2:#1C252C; --ink:#E5EBEE; --muted:#92A0AA; --line:#2B3842; --grid:rgba(229,235,238,.06);
+    --accent:#DDA03A; --accent-ink:#E8B25A; --on-accent:#1B1306;
+    --ok:#5DC48B; --warn:#E4B24C; --bad:#F2796D;
+    --stroke:#AAB8C1; --steel:#56646E; --steel-light:#7B8A94; --steel-mid:#47545D; --steel-dark:#313D46; --polymer:#222C34;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1216; --surface:#141B21; --surface-2:#1C252C; --ink:#E5EBEE; --muted:#92A0AA; --line:#2B3842; --grid:rgba(229,235,238,.06);
+  --accent:#DDA03A; --accent-ink:#E8B25A; --on-accent:#1B1306;
+  --ok:#5DC48B; --warn:#E4B24C; --bad:#F2796D;
+  --stroke:#AAB8C1; --steel:#56646E; --steel-light:#7B8A94; --steel-mid:#47545D; --steel-dark:#313D46; --polymer:#222C34;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section[id]{scroll-margin-top:72px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:800;font-size:27px;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+.brand svg{width:24px;height:24px;color:var(--accent)}
+.brand small{font-family:var(--font-mono);font-weight:400;font-size:11px;letter-spacing:.12em;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{font-family:var(--font-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 10px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--accent)}
+@media(max-width:560px){.brand small{display:none}}
+
+/* shared type */
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;text-wrap:balance;margin:0}
+h1{font-weight:800;font-size:clamp(46px,7vw,96px);line-height:.92;letter-spacing:.005em}
+h2{font-weight:800;font-size:clamp(34px,4.6vw,56px);line-height:1}
+h3{font-weight:600;font-size:24px;line-height:1.05;letter-spacing:.02em}
+.lead{color:var(--muted);font-size:17px;max-width:48ch;margin:0}
+.btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.small{padding:8px 12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+
+/* hero */
+.hero{padding-block:34px 20px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero-copy{display:flex;flex-direction:column;gap:22px;padding-top:8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.facts{margin:6px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.facts dd{margin:0;color:var(--muted)}
+@media(max-width:480px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+.sheet{background:var(--surface);border:1px solid var(--line);min-width:0}
+.sheet-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stage svg{display:block;width:100%;height:auto;max-height:80vh;margin:0 auto}
+.controls{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+.slider{display:flex;align-items:center;gap:12px;flex:1 1 240px;min-width:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.slider input{flex:1;min-width:0;accent-color:var(--accent)}
+
+/* drawing styles */
+.o{stroke:var(--stroke);stroke-width:1.4;stroke-linejoin:round}
+.f-steel{fill:var(--steel)}.f-light{fill:var(--steel-light)}.f-mid{fill:var(--steel-mid)}.f-dark{fill:var(--steel-dark)}.f-poly{fill:var(--polymer)}
+.ln{fill:none;stroke:var(--stroke);stroke-width:1;opacity:.55}
+.stipple{fill:url(#dots);stroke:none}
+#dots circle{fill:var(--stroke);opacity:.4}
+.coil{fill:none;stroke:var(--stroke);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rod{fill:none;stroke:var(--stroke);stroke-width:1.2;opacity:.7}
+.dot{fill:var(--steel-light)}
+.guide{stroke:var(--accent-ink);stroke-width:1;stroke-dasharray:3 5;fill:none}
+.part{transition:opacity .15s}
+.part .callout{pointer-events:none}
+.leader{stroke:var(--accent-ink);stroke-width:1;fill:none}
+.c{fill:var(--surface);stroke:var(--accent-ink);stroke-width:1.4}
+.n{font-family:var(--font-mono);font-size:12px;font-weight:500;fill:var(--ink);text-anchor:middle}
+.stage[data-focus] .part{opacity:.28}
+.stage[data-focus] .part.on{opacity:1}
+.part.on .o{stroke:var(--accent-ink);stroke-width:2.2}
+.part.on .c{fill:var(--accent);stroke:var(--accent-ink)}
+.part.on .n{fill:var(--on-accent)}
+.tb{fill:none;stroke:var(--stroke);stroke-width:1;opacity:.7}
+.tt{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;fill:var(--ink)}
+.ts{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;fill:var(--muted)}
+
+/* parts index */
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:30px}
+@media(max-width:860px){.index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.index{grid-template-columns:minmax(0,1fr)}}
+.index button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;text-align:left;background:transparent;color:inherit;font:inherit;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 16px;cursor:pointer}
+.index button:hover,.index button.on{background:var(--surface-2)}
+.index .num{grid-row:1/3;width:26px;height:26px;border:1.4px solid var(--accent-ink);border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--ink)}
+.index button.on .num{background:var(--accent);color:var(--on-accent)}
+.index .nm{font-family:var(--font-display);font-weight:600;font-size:21px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.index .ds{color:var(--muted);font-size:13.5px}
+
+/* catalogue + records */
+section.block{padding-block:60px 12px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head p{margin:10px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);cursor:pointer}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.spacer{flex:1}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:9px 10px;min-width:0;border-radius:0}
+input[type="checkbox"]{padding:0}
+input::placeholder{color:var(--muted);opacity:.8}
+.count{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.pic{height:140px;display:grid;place-items:center;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.pic svg{width:88%;height:auto;max-height:118px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kind{display:flex;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:0;font-size:13px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-family:var(--font-mono);font-size:12.5px}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.price{font-family:var(--font-mono);font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);padding:30px 0}
+
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 18px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.panel{padding-top:22px}
+.row-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end;padding:16px;margin-bottom:18px;background:var(--surface);border:1px solid var(--line)}
+label.f{display:grid;gap:5px;min-width:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+label.f input,label.f select{font-family:var(--font-body);font-size:14px;letter-spacing:0;text-transform:none}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:820px}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.m{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dir{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em}
+.dir.out{color:var(--accent-ink)}
+.tick{color:var(--ok);font-family:var(--font-mono)}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.licgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.lic{background:var(--surface);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lic header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lic .ref{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--surface-2);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok)}
+.lic.warn .bar i{background:var(--warn)}.lic.bad .bar i{background:var(--bad)}
+.lic .left{font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums}
+.sale{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+@media(max-width:860px){.sale{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--surface);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.box h3 span{font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:.06em;margin-left:8px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;position:relative;border-bottom:1px dashed var(--line)}
+.chk input{position:absolute;opacity:0;width:22px;height:22px;margin:0;cursor:pointer;left:0;top:9px}
+.st{width:22px;height:22px;border:1.5px solid var(--steel-dark);display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;line-height:1}
+.checks li.pass .st{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.checks li.pass .st::after{content:"\2713"}
+.checks li.fail .st{border-color:var(--bad);color:var(--bad)}
+.checks li.fail .st::after{content:"\2715"}
+.chk input:focus-visible + .st{outline:2px solid var(--accent-ink);outline-offset:2px}
+.chk .tx{display:grid;gap:2px}
+.chk .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chk .why{font-size:12.5px;color:var(--bad)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;padding:11px 16px;z-index:20;max-width:calc(100vw - 32px)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 40px}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer p{margin:0 0 8px;max-width:70ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.part{transition:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#anatomy" aria-label="Ironline Arms home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V8h7v5h6V8h7v12z" fill="currentColor"/></svg>
+      Ironline Arms <small>Licensed dealer</small>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#anatomy">Anatomy</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#records">Records</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="anatomy">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Licensed arms dealer</span>
+        <h1>See every part before you buy</h1>
+        <p class="lead">Take a pistol apart on screen, browse what is on the rack, and see how each sale is checked and written into the register.</p>
+        <div class="cta">
+          <a class="btn primary" href="#catalogue">Browse the catalogue</a>
+          <a class="btn" href="#records">Records and licences</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Verified buyers</dt><dd>Sales go only to customers holding a valid licence for the category.</dd></div>
+          <div><dt>Serial-level records</dt><dd>Every firearm is logged in and out of the register by serial number.</dd></div>
+        </dl>
+      </div>
+
+      <figure class="sheet" style="margin:0">
+        <div class="sheet-head"><span>Fig. 1 &middot; Semi-automatic pistol</span><span id="readout">100% exploded</span></div>
+        <div class="stage" id="stage">
+<svg id="fig" viewBox="0 0 700 730" role="img" aria-label="Exploded view of a semi-automatic pistol showing nine numbered parts. Use the slider to assemble or explode it.">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1"/></pattern>
+    <pattern id="sheetgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="700" height="730" fill="url(#sheetgrid)"/>
+  <g transform="translate(-186 0)">
+    <g id="guides"></g>
+
+    <g class="part" data-part="magazine">
+      <g class="shape">
+        <path class="o f-dark" d="M278 234 H422 L418 416 Q417 428 405 428 H286 Q274 428 273 416 Z"/>
+        <path class="o f-light" d="M278 234 H422 V246 H278 Z"/>
+        <rect class="o f-mid" x="266" y="424" width="162" height="20" rx="3"/>
+        <rect class="o f-light" x="340" y="276" width="18" height="8" rx="2"/>
+        <rect class="o f-light" x="340" y="316" width="18" height="8" rx="2"/>
+        <rect class="o f-light" x="340" y="356" width="18" height="8" rx="2"/>
+        <path class="ln" d="M296 252 V418 M404 252 V418"/>
+      </g>
+      <g class="callout"><path class="leader" d="M420 330 L443 330"/><circle class="c" cx="454" cy="330" r="11"/><text class="n" x="454" y="334">6</text></g>
+    </g>
+
+    <g class="part" data-part="barrel">
+      <g class="shape">
+        <rect class="o f-light" x="392" y="166" width="104" height="30" rx="2"/>
+        <rect class="o f-light" x="496" y="174" width="154" height="18"/>
+        <rect class="o f-mid" x="638" y="171" width="12" height="24" rx="1"/>
+        <path class="ln" d="M404 166 V196 M414 166 V196 M424 166 V196"/>
+      </g>
+      <g class="callout"><path class="leader" d="M586 174 L594 162"/><circle class="c" cx="598" cy="152" r="11"/><text class="n" x="598" y="156">2</text></g>
+    </g>
+
+    <g class="part" data-part="spring">
+      <g class="shape">
+        <path class="rod" d="M454 199 H640"/>
+        <path id="coil" class="coil" d="M458 199"/>
+        <rect class="o f-mid" x="448" y="192" width="7" height="14"/>
+        <rect class="o f-mid" x="636" y="192" width="7" height="14"/>
+      </g>
+      <g class="callout"><path class="leader" d="M604 206 L612 218"/><circle class="c" cx="616" cy="228" r="11"/><text class="n" x="616" y="232">3</text></g>
+    </g>
+
+    <g class="part" data-part="frame">
+      <g class="shape">
+        <path class="o f-poly" fill-rule="evenodd" d="M236 206 H622 V234 H568 Q562 264 534 268 H470 Q454 268 450 248 L428 420 Q427 432 414 432 H240 Q226 432 228 418 L246 238 Q232 234 232 216 Q232 206 236 206 Z M462 234 H558 Q554 254 534 258 H474 Q462 258 461 246 Z"/>
+        <path class="stipple" d="M260 272 L434 272 L420 408 L246 408 Z"/>
+        <path class="ln" d="M240 214 H620"/>
+      </g>
+      <g class="callout"><path class="leader" d="M237 330 L224 330"/><circle class="c" cx="212" cy="330" r="11"/><text class="n" x="212" y="334">4</text></g>
+    </g>
+
+    <g class="part" data-part="trigger">
+      <g class="shape">
+        <path class="o f-light" d="M506 234 Q502 246 498 257 H510 Q515 246 520 234 Z"/>
+        <circle class="o f-mid" cx="513" cy="240" r="2.5"/>
+      </g>
+      <g class="callout"><path class="leader" d="M503 258 L489 283"/><circle class="c" cx="484" cy="292" r="11"/><text class="n" x="484" y="296">5</text></g>
+    </g>
+
+    <g class="part" data-part="stop">
+      <g class="shape">
+        <path class="o f-light" d="M382 208 H456 Q460 208 460 212 V216 Q460 220 456 220 H404 L392 228 H382 Q376 228 376 222 V214 Q376 208 382 208 Z"/>
+        <circle class="o f-mid" cx="446" cy="214" r="2.6"/>
+      </g>
+      <g class="callout"><path class="leader" d="M459 218 L470 228"/><circle class="c" cx="478" cy="238" r="11"/><text class="n" x="478" y="242">7</text></g>
+    </g>
+
+    <g class="part" data-part="slide">
+      <g class="shape">
+        <path class="o f-steel" fill-rule="evenodd" d="M236 150 H640 Q652 150 652 162 V206 H230 V158 Q230 150 236 150 Z M392 153 H496 V179 H392 Z"/>
+        <path class="ln" d="M242 160 V198 M250 160 V198 M258 160 V198 M266 160 V198 M274 160 V198"/>
+        <path class="ln" d="M596 160 V198 M604 160 V198 M612 160 V198"/>
+        <path class="ln" d="M230 196 H652"/>
+      </g>
+      <g class="callout"><path class="leader" d="M441 150 V139"/><circle class="c" cx="441" cy="128" r="11"/><text class="n" x="441" y="132">1</text></g>
+    </g>
+
+    <g class="part" data-part="rear">
+      <g class="shape">
+        <path class="o f-dark" d="M250 150 V139 H263 V143 H271 V139 H284 V150 Z"/>
+      </g>
+      <g class="callout"><path class="leader" d="M250 141 L241 134"/><circle class="c" cx="232" cy="126" r="11"/><text class="n" x="232" y="130">8</text></g>
+    </g>
+
+    <g class="part" data-part="front">
+      <g class="shape">
+        <path class="o f-dark" d="M598 150 V138 L616 138 V150 Z"/>
+        <circle class="dot" cx="607" cy="144" r="2"/>
+      </g>
+      <g class="callout"><path class="leader" d="M616 142 L627 134"/><circle class="c" cx="636" cy="126" r="11"/><text class="n" x="636" y="130">9</text></g>
+    </g>
+  </g>
+
+  <g transform="translate(430 624)">
+    <rect class="tb" width="250" height="78"/>
+    <path class="tb" d="M0 26 H250 M0 52 H250 M150 26 V78"/>
+    <text class="tt" x="10" y="17">FIG. 1  PISTOL, SEMI-AUTOMATIC</text>
+    <text class="ts" x="10" y="43">EXPLODED VIEW</text>
+    <text class="ts" x="10" y="69">ILLUSTRATIVE</text>
+    <text class="ts" x="160" y="43">9 PARTS</text>
+    <text class="ts" id="figpct" x="160" y="69">100% EXPLODED</text>
+  </g>
+</svg>
+        </div>
+        <div class="controls">
+          <button class="btn small" id="play" type="button">Pause loop</button>
+          <label class="slider"><span>Assembled</span><input id="explode" type="range" min="0" max="100" value="100" aria-label="Assembled to exploded"><span>Exploded</span></label>
+        </div>
+      </figure>
+    </div>
+
+    <div class="index" id="index" aria-label="Parts list"></div>
+  </div>
+</section>
+
+<section class="block" id="catalogue">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">On the rack</span><h2>Catalogue</h2></div>
+      <p class="lead" style="max-width:40ch">Sample inventory. Prices are in PKR and every sale follows the licence checklist below.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+      <span class="spacer"></span>
+      <input id="q" type="search" placeholder="Search model or calibre" aria-label="Search model or calibre">
+      <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select>
+    </div>
+    <div class="count" id="count" style="margin-bottom:14px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block" id="records">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Back of house</span><h2>Records and licences</h2></div>
+      <p class="lead" style="max-width:44ch">Every firearm that arrives or leaves is logged by serial number, and every sale runs through the same checklist.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Records">
+      <button role="tab" data-tab="register" aria-selected="true" type="button">Register</button>
+      <button role="tab" data-tab="licences" aria-selected="false" type="button">Licences</button>
+      <button role="tab" data-tab="sale" aria-selected="false" type="button">Sale checklist</button>
+    </div>
+
+    <div class="panel" id="tab-register" role="tabpanel">
+      <form class="row-form" id="regForm" autocomplete="off">
+        <label class="f">Date<input type="date" id="rDate" required></label>
+        <label class="f">Direction<select id="rDir"><option value="IN">In (received)</option><option value="OUT">Out (sold)</option></select></label>
+        <label class="f">Item<select id="rItem"></select></label>
+        <label class="f">Serial number<input id="rSerial" required placeholder="e.g. FA9-26-04419"></label>
+        <label class="f">Supplier or buyer<input id="rParty" required placeholder="Name or initials"></label>
+        <label class="f">Licence or invoice ref<input id="rRef" placeholder="e.g. ND-5530"></label>
+        <button class="btn primary" type="submit">Add entry</button>
+      </form>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Entry</th><th>Date</th><th>Direction</th><th>Item</th><th>Serial</th><th>Supplier or buyer</th><th>Licence or invoice</th><th>Verified</th></tr></thead>
+          <tbody id="regBody"></tbody>
+        </table>
+      </div>
+      <p class="note"><button class="btn small" id="copyCsv" type="button">Copy as CSV</button>&ensp;Entries below are examples. New entries stay in this browser only.</p>
+    </div>
+
+    <div class="panel" id="tab-licences" role="tabpanel" hidden>
+      <div class="licgrid" id="licGrid"></div>
+      <p class="note">Dates are examples. Change an expiry date and the status updates. Anything due within 60 days shows as renewing soon.</p>
+    </div>
+
+    <div class="panel" id="tab-sale" role="tabpanel" hidden>
+      <div class="sale">
+        <form class="box" id="saleForm" autocomplete="off">
+          <h3>Sale details</h3>
+          <label class="f">Item<select id="sItem"></select></label>
+          <label class="f">Serial number<input id="sSerial" placeholder="e.g. FA9-26-04418"></label>
+          <label class="f">Buyer name<input id="sName"></label>
+          <label class="f">Buyer licence number<input id="sLic"></label>
+          <label class="f">Licence category<select id="sCat"><option>Handgun</option><option>Long gun</option></select></label>
+          <label class="f">Licence expiry<input type="date" id="sExp"></label>
+        </form>
+        <div class="box">
+          <h3>Checklist <span id="sCount">0 of 7</span></h3>
+          <ul class="checks" id="sList"></ul>
+          <div><button class="btn primary" id="sDone" type="button" disabled>Record sale in register</button></div>
+          <p class="note" style="margin:0">The sale is only written to the register when all seven checks pass. Buyer names are stored as initials.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="font-family:var(--font-display);font-size:22px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)">Ironline Arms</strong>
+    <div>
+      <p>Sales are made only to buyers holding a valid licence for the firearm's category. Firearm law differs by country and region, so confirm each requirement with your licensing authority.</p>
+      <p>All models, serial numbers, prices, names and licence references on this page are examples.</p>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  var toastT=0;
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200)}
+  var z=function(n){return String(n).padStart(2,'0')};
+  var iso=function(d){return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+  var today=new Date();today.setHours(0,0,0,0);
+  var parseD=function(s){return new Date(s+'T00:00:00')};
+  var fmt=function(n){return 'PKR '+n.toLocaleString('en-US')};
+
+  /* ---------- exploded view ---------- */
+  var PARTS=[
+    {id:'slide',n:1,name:'Slide',desc:'Rides on the frame rails, carries the sights and houses the barrel and spring.',dx:0,dy:-75,d:.12,c:[441,178]},
+    {id:'barrel',n:2,name:'Barrel',desc:'Guides the bullet and locks into the slide at the chamber.',dx:190,dy:-20,d:.22,c:[515,181]},
+    {id:'spring',n:3,name:'Recoil spring',desc:'Pushes the slide forward again after every cycle.',dx:190,dy:0,d:.3,c:[547,199]},
+    {id:'frame',n:4,name:'Frame',desc:'The base of the pistol: grip, trigger guard and slide rails.',dx:0,dy:10,d:.35,c:[432,320]},
+    {id:'trigger',n:5,name:'Trigger',desc:'Releases the fire-control parts when it is pressed.',dx:300,dy:70,d:.5,follow:'frame',c:[508,248]},
+    {id:'magazine',n:6,name:'Magazine',desc:'Stores the cartridges and presents them to the chamber.',dx:0,dy:240,d:0,c:[349,339]},
+    {id:'stop',n:7,name:'Slide stop',desc:'Locks the slide open when the magazine is empty.',dx:230,dy:140,d:.45,follow:'frame',c:[418,216]},
+    {id:'rear',n:8,name:'Rear sight',desc:'Forms the back of the sight picture.',dx:0,dy:-35,d:.6,follow:'slide',c:[267,145]},
+    {id:'front',n:9,name:'Front sight',desc:'The post you line up with the rear notch.',dx:0,dy:-35,d:.6,follow:'slide',c:[607,144]}
+  ];
+  var byId={};PARTS.forEach(function(p){byId[p.id]=p;p.el=$('[data-part="'+p.id+'"]',$('#fig'));p.co=$('.callout',p.el)});
+
+  (function buildCoil(){
+    var pts=[],x0=460,x1=634,n=22,i,x,y;
+    for(i=0;i<=n;i++){x=x0+(x1-x0)*i/n;y=199+(i%2?5:-5);pts.push((i?'L':'M')+x.toFixed(1)+' '+y)}
+    $('#coil').setAttribute('d',pts.join(' '));
+  })();
+
+  var NS='http://www.w3.org/2000/svg',guideLayer=$('#guides');
+  PARTS.forEach(function(p){
+    var fx=p.follow?byId[p.follow].dx:0,fy=p.follow?byId[p.follow].dy:0;
+    if(Math.abs(p.dx)+Math.abs(p.dy)<25)return;
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('class','guide');
+    l.setAttribute('x1',p.c[0]+fx);l.setAttribute('y1',p.c[1]+fy);
+    l.setAttribute('x2',p.c[0]+fx+p.dx);l.setAttribute('y2',p.c[1]+fy+p.dy);
+    guideLayer.appendChild(l);p.guide=l;
+  });
+
+  var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  var STAG=.6,t=1,playing=false,raf=0,holdT=0;
+  var slider=$('#explode'),playBtn=$('#play');
+
+  function render(){
+    PARTS.forEach(function(p){p.p=ease(Math.min(1,Math.max(0,t*(1+STAG)-p.d)))});
+    PARTS.forEach(function(p){
+      var x=p.dx*p.p,y=p.dy*p.p;
+      if(p.follow){var f=byId[p.follow];x+=f.dx*f.p;y+=f.dy*f.p}
+      p.el.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');
+      p.co.style.opacity=Math.max(0,Math.min(1,(p.p-.4)/.5));
+      if(p.guide)p.guide.style.opacity=(p.p*.8).toFixed(3);
+    });
+    var pct=Math.round(t*100);
+    slider.value=pct;
+    var label=pct===0?'Assembled':pct+'% exploded';
+    $('#readout').textContent=label;
+    $('#figpct').textContent=(pct===0?'ASSEMBLED':pct+'% EXPLODED');
+  }
+  function stop(){playing=false;cancelAnimationFrame(raf);clearTimeout(holdT);playBtn.textContent='Play loop'}
+  function animateTo(target,ms,done){
+    var from=t,start=performance.now();
+    cancelAnimationFrame(raf);
+    (function step(now){
+      var k=Math.min(1,(now-start)/ms);
+      t=from+(target-from)*k;render();
+      if(k<1)raf=requestAnimationFrame(step);else if(done)done();
+    })(start);
+  }
+  function cycle(){
+    if(!playing)return;
+    var target=t>.5?0:1;
+    animateTo(target,2600*Math.abs(target-t)+250,function(){holdT=setTimeout(cycle,1500)});
+  }
+  function start(){playing=true;playBtn.textContent='Pause loop';cycle()}
+  playBtn.addEventListener('click',function(){playing?stop():start()});
+  slider.addEventListener('input',function(){stop();t=slider.value/100;render()});
+  render();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){playBtn.textContent='Play loop'}else{playing=true;holdT=setTimeout(cycle,1800)}
+
+  /* part focus (drawing <-> index) */
+  var stage=$('#stage'),idx=$('#index');
+  idx.innerHTML=PARTS.map(function(p){return '<button type="button" data-part="'+p.id+'"><span class="num">'+p.n+'</span><span class="nm">'+p.name+'</span><span class="ds">'+p.desc+'</span></button>'}).join('');
+  function focusPart(id){
+    if(id)stage.setAttribute('data-focus',id);else stage.removeAttribute('data-focus');
+    PARTS.forEach(function(p){p.el.classList.toggle('on',p.id===id)});
+    $$('button',idx).forEach(function(b){b.classList.toggle('on',b.dataset.part===id)});
+  }
+  $('#fig').addEventListener('pointerover',function(e){var g=e.target.closest&&e.target.closest('.part');focusPart(g?g.dataset.part:null)});
+  $('#fig').addEventListener('pointerleave',function(){focusPart(null)});
+  $$('button',idx).forEach(function(b){
+    var id=b.dataset.part;
+    b.addEventListener('mouseenter',function(){focusPart(id)});
+    b.addEventListener('mouseleave',function(){focusPart(null)});
+    b.addEventListener('focus',function(){focusPart(id)});
+    b.addEventListener('blur',function(){focusPart(null)});
+  });
+
+  /* ---------- silhouettes ---------- */
+  var STOCK='<path class="o f-poly" d="M6 44 L72 46 V60 L58 62 Q54 64 53 70 L50 78 H38 L36 66 L14 64 Q6 64 6 56 Z"/>';
+  function pistol(k){
+    var x0=30,x1=x0+Math.round(172*k);
+    return '<path class="o f-steel" d="M'+x0+' 24 H'+x1+' Q'+(x1+6)+' 24 '+(x1+6)+' 30 V46 H'+x0+' Z"/>'+
+      '<path class="o f-poly" d="M'+(x0+4)+' 46 H'+(x1-18)+' V54 H'+(x0+108)+' Q'+(x0+106)+' 70 '+(x0+92)+' 70 H'+(x0+82)+' L'+(x0+68)+' 100 Q'+(x0+66)+' 106 '+(x0+60)+' 106 H'+(x0+16)+' Q'+(x0+8)+' 106 '+(x0+10)+' 98 L'+(x0+24)+' 54 Q'+(x0+6)+' 52 '+(x0+4)+' 46 Z"/>'+
+      '<path class="ln" d="M'+(x0+8)+' 29 V41 M'+(x0+14)+' 29 V41 M'+(x0+20)+' 29 V41 M'+(x0+26)+' 29 V41"/>'+
+      '<path class="o f-dark" d="M'+(x0+4)+' 24 V19 H'+(x0+14)+' V24 Z M'+(x1-14)+' 24 V18 H'+(x1-6)+' V24 Z"/>';
+  }
+  function revolver(bl){
+    return '<path class="o f-poly" d="M56 52 L44 100 Q42 106 50 106 H78 Q84 106 86 100 L96 62 Z"/>'+
+      '<rect class="o f-steel" x="56" y="28" width="86" height="34" rx="8"/>'+
+      '<rect class="o f-light" x="80" y="26" width="40" height="32" rx="4"/>'+
+      '<path class="ln" d="M90 28 V56 M100 28 V56 M110 28 V56"/>'+
+      '<rect class="o f-steel" x="130" y="32" width="'+bl+'" height="14" rx="2"/>'+
+      '<rect class="o f-mid" x="130" y="26" width="'+bl+'" height="6"/>'+
+      '<path class="o f-dark" d="M56 28 L50 20 L62 22 Z"/>'+
+      '<path class="ln" d="M104 62 Q102 76 92 78"/>';
+  }
+  function rifle(scope){
+    return STOCK+
+      '<rect class="o f-steel" x="70" y="42" width="60" height="18" rx="2"/>'+
+      '<path class="o f-dark" d="M98 38 h8 v4 h-8z"/>'+
+      '<path class="o f-poly" d="M128 46 H182 V58 H128 Z"/>'+
+      '<rect class="o f-steel" x="128" y="42" width="106" height="5"/>'+
+      '<path class="o f-mid" d="M86 60 h14 l-3 14 h-9 z"/>'+
+      (scope?'<rect class="o f-dark" x="80" y="28" width="56" height="10" rx="5"/><path class="ln" d="M92 38 v4 M124 38 v4"/>':'');
+  }
+  function shotgun(kind){
+    var barrels=kind==='ou'
+      ?'<rect class="o f-steel" x="124" y="34" width="110" height="6"/><rect class="o f-steel" x="124" y="40" width="110" height="6"/>'
+      :'<rect class="o f-steel" x="124" y="36" width="110" height="7"/><rect class="o f-mid" x="124" y="45" width="92" height="5"/>';
+    var fore=kind==='ou'
+      ?'<path class="o f-poly" d="M132 46 H178 Q182 46 182 50 V54 H132 Z"/>'
+      :'<rect class="o f-poly" x="140" y="44" width="46" height="13" rx="6"/>';
+    return STOCK+'<rect class="o f-steel" x="70" y="38" width="58" height="20" rx="2"/>'+barrels+fore;
+  }
+
+  /* ---------- catalogue ---------- */
+  var GUNS=[
+    {id:'falcon-p9',type:'Pistol',name:'Falcon P9',cal:'9×19 mm',bar:'4.5 in',cap:'17 rounds',wt:'715 g',fin:'Black nitride',price:185000,stock:6,lic:'Handgun',art:function(){return pistol(1)}},
+    {id:'falcon-c9',type:'Pistol',name:'Falcon C9 Compact',cal:'9×19 mm',bar:'3.7 in',cap:'13 rounds',wt:'620 g',fin:'Black nitride',price:165000,stock:3,lic:'Handgun',art:function(){return pistol(.86)}},
+    {id:'marshal-m45',type:'Pistol',name:'Marshal M45',cal:'.45 ACP',bar:'5.0 in',cap:'8 rounds',wt:'1,040 g',fin:'Blued steel',price:240000,stock:2,lic:'Handgun',art:function(){return pistol(1.04)}},
+    {id:'sparrow-22',type:'Pistol',name:'Sparrow 22',cal:'.22 LR',bar:'5.5 in',cap:'10 rounds',wt:'680 g',fin:'Anodised grey',price:98000,stock:0,lic:'Handgun',art:function(){return pistol(.94)}},
+    {id:'warden-r38',type:'Revolver',name:'Warden R38',cal:'.38 Special',bar:'4.0 in',cap:'6 rounds',wt:'890 g',fin:'Blued steel',price:155000,stock:4,lic:'Handgun',art:function(){return revolver(80)}},
+    {id:'drover-r357',type:'Revolver',name:'Drover R357',cal:'.357 Magnum',bar:'6.0 in',cap:'6 rounds',wt:'1,130 g',fin:'Stainless',price:210000,stock:1,lic:'Handgun',art:function(){return revolver(100)}},
+    {id:'ridgeback-308',type:'Rifle',name:'Ridgeback 308',cal:'.308 Win',bar:'22 in',cap:'5 rounds',wt:'3.4 kg',fin:'Walnut, blued',price:420000,stock:2,lic:'Long gun',art:function(){return rifle(true)}},
+    {id:'highland-243',type:'Rifle',name:'Highland 243',cal:'.243 Win',bar:'24 in',cap:'4 rounds',wt:'3.2 kg',fin:'Walnut, blued',price:385000,stock:3,lic:'Long gun',art:function(){return rifle(true)}},
+    {id:'plainsman-22',type:'Rifle',name:'Plainsman 22',cal:'.22 LR',bar:'20 in',cap:'10 rounds',wt:'2.4 kg',fin:'Beech, blued',price:125000,stock:5,lic:'Long gun',art:function(){return rifle(false)}},
+    {id:'prairie-12',type:'Shotgun',name:'Prairie 12 Pump',cal:'12 gauge',bar:'28 in',cap:'5 + 1',wt:'3.1 kg',fin:'Matte black',price:135000,stock:7,lic:'Long gun',art:function(){return shotgun('pump')}},
+    {id:'marlow-ou',type:'Shotgun',name:'Marlow O/U',cal:'12 gauge',bar:'30 in',cap:'2 rounds',wt:'3.4 kg',fin:'Walnut, silver',price:480000,stock:1,lic:'Long gun',art:function(){return shotgun('ou')}},
+    {id:'bantam-20',type:'Shotgun',name:'Bantam 20',cal:'20 gauge',bar:'26 in',cap:'5 + 1',wt:'2.8 kg',fin:'Matte black',price:128000,stock:0,lic:'Long gun',art:function(){return shotgun('pump')}}
+  ];
+  var TYPES=['All','Pistol','Revolver','Rifle','Shotgun'],catType='All';
+  function stockPill(n){return n===0?'<span class="pill warn">On order</span>':n<=2?'<span class="pill warn">Low stock</span>':'<span class="pill ok">In stock</span>'}
+  function card(g){
+    return '<article class="card"><div class="pic"><svg viewBox="0 0 240 110" role="img" aria-label="'+esc(g.type)+' silhouette">'+g.art()+'</svg></div>'+
+      '<div class="cbody"><div class="kind"><span>'+g.type+'</span><span>'+g.lic+' licence</span></div>'+
+      '<h3>'+esc(g.name)+'</h3>'+
+      '<dl class="specs"><dt>Calibre</dt><dd>'+g.cal+'</dd><dt>Barrel</dt><dd>'+g.bar+'</dd><dt>Capacity</dt><dd>'+g.cap+'</dd><dt>Weight</dt><dd>'+g.wt+'</dd><dt>Finish</dt><dd>'+g.fin+'</dd></dl>'+
+      '<div class="cfoot"><span class="price">'+fmt(g.price)+'</span>'+stockPill(g.stock)+'</div>'+
+      '<button class="btn small primary" type="button" data-sale="'+g.id+'"'+(g.stock===0?' disabled title="Not in stock"':'')+'>Start sale</button></div></article>';
+  }
+  function renderChips(){
+    $('#chips').innerHTML=TYPES.map(function(ty){
+      var n=ty==='All'?GUNS.length:GUNS.filter(function(g){return g.type===ty}).length;
+      return '<button class="chip" type="button" data-type="'+ty+'" aria-pressed="'+(ty===catType)+'">'+(ty==='All'?'All':ty+'s')+' '+n+'</button>';
+    }).join('');
+  }
+  function renderCat(){
+    var q=$('#q').value.trim().toLowerCase(),sort=$('#sort').value;
+    var list=GUNS.filter(function(g){return (catType==='All'||g.type===catType)&&(!q||(g.name+' '+g.cal+' '+g.type).toLowerCase().indexOf(q)>-1)});
+    if(sort==='lo')list.sort(function(a,b){return a.price-b.price});
+    if(sort==='hi')list.sort(function(a,b){return b.price-a.price});
+    $('#count').textContent=list.length+' of '+GUNS.length+' models';
+    $('#grid').innerHTML=list.map(card).join('')||'<p class="empty">No model matches that search.</p>';
+  }
+  $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;catType=b.dataset.type;renderChips();renderCat()});
+  $('#q').addEventListener('input',renderCat);
+  $('#sort').addEventListener('change',renderCat);
+  $('#grid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-sale]');if(!b)return;
+    $('#sItem').value=b.dataset.sale;
+    showTab('sale');evalSale();
+    $('#records').scrollIntoView({behavior:'smooth',block:'start'});
+    toast('Sale started for '+GUNS.filter(function(g){return g.id===b.dataset.sale})[0].name);
+  });
+  renderChips();renderCat();
+
+  /* ---------- records ---------- */
+  function showTab(name){
+    $$('.tabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.tab===name))});
+    $$('.panel').forEach(function(p){p.hidden=p.id!=='tab-'+name});
+  }
+  $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.tab)})});
+
+  var REG_KEY='ironline-register-v1';
+  var reg=store.get(REG_KEY,null)||[
+    {id:'E-0148',date:'2026-10-14',dir:'OUT',item:'Falcon P9',serial:'FA9-26-04417',party:'Buyer M.R.',ref:'BL-77-2291',ok:true},
+    {id:'E-0147',date:'2026-10-12',dir:'IN',item:'Ridgeback 308',serial:'RB3-26-00982',party:'Northgate Distributors',ref:'Invoice ND-5521',ok:true},
+    {id:'E-0146',date:'2026-10-09',dir:'OUT',item:'Prairie 12 Pump',serial:'PR1-25-11870',party:'Buyer S.A.',ref:'BL-81-0457',ok:true},
+    {id:'E-0145',date:'2026-10-05',dir:'IN',item:'Marlow O/U',serial:'MO1-26-00311',party:'Northgate Distributors',ref:'Invoice ND-5498',ok:true},
+    {id:'E-0144',date:'2026-10-02',dir:'OUT',item:'Warden R38',serial:'WR3-25-02205',party:'Buyer H.Q.',ref:'BL-65-1180',ok:true},
+    {id:'E-0143',date:'2026-09-28',dir:'IN',item:'Sparrow 22',serial:'SP2-26-00740',party:'Eastfield Imports',ref:'Invoice EI-3307',ok:true},
+    {id:'E-0142',date:'2026-09-21',dir:'OUT',item:'Highland 243',serial:'HL2-25-01562',party:'Buyer T.B.',ref:'BL-90-0731',ok:true}
+  ];
+  function nextId(){
+    var m=reg.reduce(function(a,r){var n=parseInt(String(r.id).replace(/\D/g,''),10)||0;return Math.max(a,n)},0);
+    return 'E-'+String(m+1).padStart(4,'0');
+  }
+  function renderReg(){
+    $('#regBody').innerHTML=reg.map(function(r){
+      return '<tr><td class="m">'+esc(r.id)+'</td><td class="m">'+esc(r.date)+'</td>'+
+        '<td><span class="dir '+(r.dir==='OUT'?'out':'in')+'">'+(r.dir==='OUT'?'&uarr; OUT':'&darr; IN')+'</span></td>'+
+        '<td>'+esc(r.item)+'</td><td class="m">'+esc(r.serial)+'</td><td>'+esc(r.party)+'</td><td class="m">'+esc(r.ref||'')+'</td>'+
+        '<td>'+(r.ok?'<span class="tick" aria-label="Verified">&#10003; Yes</span>':'<span class="dir">Pending</span>')+'</td></tr>';
+    }).join('');
+  }
+  function fillItems(sel){sel.innerHTML=GUNS.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+' ('+g.cal+')</option>'}).join('')}
+  fillItems($('#rItem'));fillItems($('#sItem'));
+  $('#rDate').value=iso(today);
+  $('#regForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=GUNS.filter(function(x){return x.id===$('#rItem').value})[0];
+    reg.unshift({id:nextId(),date:$('#rDate').value||iso(today),dir:$('#rDir').value,item:g.name,serial:$('#rSerial').value.trim(),party:$('#rParty').value.trim(),ref:$('#rRef').value.trim(),ok:!!$('#rRef').value.trim()});
+    store.set(REG_KEY,reg);renderReg();
+    $('#rSerial').value='';$('#rParty').value='';$('#rRef').value='';
+    toast('Entry '+reg[0].id+' added to the register');
+  });
+  $('#copyCsv').addEventListener('click',function(){
+    var rows=[['Entry','Date','Direction','Item','Serial','Party','Reference','Verified']].concat(reg.map(function(r){return [r.id,r.date,r.dir,r.item,r.serial,r.party,r.ref||'',r.ok?'Yes':'Pending']}));
+    var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(csv).then(function(){toast('Register copied as CSV')},function(){toast('Copy is blocked here. Select the table text instead.')});
+    }else toast('Copy is blocked here. Select the table text instead.');
+  });
+  renderReg();
+
+  /* licences */
+  var LIC_KEY='ironline-licences-v1';
+  var LIC=[
+    {id:'dealer',name:'Dealer licence',ref:'DL-0000-EX',by:'Licensing authority',exp:'2027-03-31'},
+    {id:'premises',name:'Premises and storage inspection',ref:'PS-0000-EX',by:'Inspection office',exp:'2026-12-15'},
+    {id:'staff',name:'Staff competency certificates',ref:'2 staff members',by:'Training provider',exp:'2026-11-02'},
+    {id:'insurance',name:'Public liability insurance',ref:'POL-0000-EX',by:'Insurer',exp:'2026-10-02'},
+    {id:'ammo',name:'Ammunition sale permit',ref:'AP-0000-EX',by:'Licensing authority',exp:'2027-06-30'},
+    {id:'safe',name:'Alarm and safe servicing',ref:'SV-0000-EX',by:'Security contractor',exp:'2026-12-01'}
+  ];
+  var saved=store.get(LIC_KEY,{});
+  LIC.forEach(function(l){if(saved[l.id])l.exp=saved[l.id]});
+  function licState(exp){
+    var days=Math.round((parseD(exp)-today)/864e5);
+    if(isNaN(days))return {cls:'warn',pill:'Set a date',left:'No expiry date',w:0};
+    if(days<0)return {cls:'bad',pill:'Expired',left:'Expired '+(-days)+' day'+(days===-1?'':'s')+' ago',w:100};
+    if(days<=60)return {cls:'warn',pill:'Renew soon',left:days+' day'+(days===1?'':'s')+' left',w:Math.max(4,days/365*100)};
+    return {cls:'ok',pill:'Valid',left:days+' days left',w:Math.min(100,days/365*100)};
+  }
+  function paintLic(card,exp){
+    var s=licState(exp);
+    card.className='lic '+s.cls;
+    $('.pill',card).className='pill '+s.cls;$('.pill',card).textContent=s.pill;
+    $('.bar i',card).style.width=s.w+'%';
+    $('.left',card).textContent=s.left;
+  }
+  $('#licGrid').innerHTML=LIC.map(function(l){
+    return '<article class="lic" data-id="'+l.id+'"><header><h3>'+esc(l.name)+'</h3><span class="pill"></span></header>'+
+      '<div class="ref">'+esc(l.ref)+' &middot; '+esc(l.by)+'</div>'+
+      '<div class="bar" aria-hidden="true"><i></i></div><div class="left"></div>'+
+      '<label class="f">Expires<input type="date" value="'+l.exp+'" id="lic-'+l.id+'"></label></article>';
+  }).join('');
+  LIC.forEach(function(l){
+    var c=$('.lic[data-id="'+l.id+'"]'),inp=$('input',c);
+    paintLic(c,l.exp);
+    inp.addEventListener('change',function(){saved[l.id]=inp.value;store.set(LIC_KEY,saved);paintLic(c,inp.value)});
+  });
+
+  /* sale checklist */
+  var sItem=$('#sItem'),sSerial=$('#sSerial'),sName=$('#sName'),sLic=$('#sLic'),sCat=$('#sCat'),sExp=$('#sExp');
+  function cur(){return GUNS.filter(function(g){return g.id===sItem.value})[0]}
+  function defaults(){
+    var d=new Date(today);d.setDate(d.getDate()+300);
+    sExp.value=iso(d);
+  }
+  sItem.value='falcon-p9';sSerial.value='FA9-26-04418';sName.value='Example Buyer';sLic.value='BL-00-0000';sCat.value='Handgun';defaults();
+  var CHECKS=[
+    {id:'k1',auto:true,label:'Buyer name and licence number recorded',test:function(){return !!(sName.value.trim()&&sLic.value.trim())},why:function(){return 'Enter the buyer name and licence number.'}},
+    {id:'k2',auto:false,label:'Photo ID matches the licence holder'},
+    {id:'k3',auto:true,label:'Licence category covers this firearm',test:function(){var g=cur();return !!g&&sCat.value===g.lic},why:function(){var g=cur();return g?'This item needs a '+g.lic+' licence.':'Choose an item.'}},
+    {id:'k4',auto:true,label:'Licence has not expired',test:function(){return !!sExp.value&&parseD(sExp.value)>=today},why:function(){return sExp.value?'The licence expired on '+sExp.value+'.':'Enter the licence expiry date.'}},
+    {id:'k5',auto:false,label:'Waiting period or clearance completed, where local law requires it'},
+    {id:'k6',auto:true,label:'Serial number entered and matches the firearm and receipt',test:function(){return sSerial.value.trim().length>=5},why:function(){return 'Enter the serial number from the firearm.'}},
+    {id:'k7',auto:false,label:'Receipt issued and licence copy filed'}
+  ];
+  $('#sList').innerHTML=CHECKS.map(function(c){
+    return '<li id="li-'+c.id+'"><div class="chk">'+
+      (c.auto?'':'<input type="checkbox" id="'+c.id+'" aria-label="'+esc(c.label)+'">')+
+      '<span class="st" aria-hidden="true"></span>'+
+      '<span class="tx"><span>'+esc(c.label)+'</span><span class="tag">'+(c.auto?'Checked for you':'Tick when done')+'</span><span class="why" hidden></span></span></div></li>';
+  }).join('');
+  function evalSale(){
+    var n=0;
+    CHECKS.forEach(function(c){
+      var li=$('#li-'+c.id),ok=c.auto?c.test():$('#'+c.id).checked,why=$('.why',li);
+      li.classList.toggle('pass',!!ok);
+      var showFail=c.auto&&!ok&&(c.id==='k3'||c.id==='k4'||(c.id==='k1'&&(sName.value||sLic.value))||(c.id==='k6'&&sSerial.value));
+      li.classList.toggle('fail',!!showFail);
+      why.hidden=!showFail;why.textContent=showFail?c.why():'';
+      if(ok)n++;
+    });
+    $('#sCount').textContent=n+' of '+CHECKS.length;
+    $('#sDone').disabled=n!==CHECKS.length;
+  }
+  $('#saleForm').addEventListener('input',evalSale);
+  $('#saleForm').addEventListener('change',evalSale);
+  $('#saleForm').addEventListener('submit',function(e){e.preventDefault()});
+  $('#sList').addEventListener('change',evalSale);
+  $('#sDone').addEventListener('click',function(){
+    var g=cur();
+    if(!g)return;
+    if(g.stock<1){toast('No stock for this model');return}
+    var initials=sName.value.trim().split(/\s+/).map(function(w){return w.charAt(0).toUpperCase()+'.'}).join('');
+    var entry={id:nextId(),date:iso(today),dir:'OUT',item:g.name,serial:sSerial.value.trim(),party:'Buyer '+initials,ref:sLic.value.trim(),ok:true};
+    reg.unshift(entry);store.set(REG_KEY,reg);renderReg();
+    g.stock=Math.max(0,g.stock-1);renderCat();
+    sSerial.value='';sName.value='';sLic.value='';defaults();
+    CHECKS.forEach(function(c){if(!c.auto)$('#'+c.id).checked=false});
+    evalSale();showTab('register');
+    toast('Sale recorded as '+entry.id);
+  });
+  evalSale();
+})();
+</script>
+
+</body></html>
